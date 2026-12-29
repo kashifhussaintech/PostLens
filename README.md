@@ -1,3 +1,13 @@
+---
+title: PostLens Pro
+emoji: 🔎
+colorFrom: teal
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # PostLens Pro — live internship outreach & tailored CV
 
 Unified Flask app (free-only). Original demo inbox at `/`, **PostLens Pro at `/pro/`**.
@@ -12,9 +22,26 @@ installs `requirements.txt`, serves on http://127.0.0.1:5050/pro/).
     .venv/bin/python -m pytest -q            # full test suite (mocked HTTP, no network)
 
 ## Pro features
-- Live fetchers: Remotive + Arbeitnow (free, no key), relevance-filtered for
-  AI/ML, GenAI, Data Science, SWE intern/junior roles, India/remote boosted.
-  Every lead keeps its real source URL + fetched date; manual leads are labelled Manual.
+- Live fetchers (free, no key, public APIs only): Remotive, Arbeitnow,
+  RemoteOK, Jobicy, Himalayas, plus Greenhouse / Lever / Ashby public company
+  boards (curated AI/tech boards verified live; e.g. Anthropic, Scale AI,
+  Databricks, Stripe on Greenhouse; Palantir, CRED on Lever; OpenAI,
+  Perplexity, Cohere, LangChain, Snowflake on Ashby) — strong US/international
+  coverage. Relevance-filtered; every lead keeps its real source URL + fetched
+  date and is attributed to its source.
+- Categories: AI/ML Intern, GenAI Intern, Data Science Intern, SWE Intern,
+  AI/ML Engineer, Data Scientist, Software Engineer, Remote-US, India.
+  `POST /pro/api/fetch {"category":"all","source":"all"}` fetches every
+  category across all sources (top records per category, deduped); a single
+  category slug/label also works. Leads store category/categories, country and
+  remote scope; UI filters by category, source and region chips
+  (India / Remote / US / Worldwide) and shows per-category/source counts
+  (`GET /pro/api/stats`, `GET /pro/api/categories`).
+- Career sites LinkedIn / Naukri / Indeed / Unstop are **manual-only** (never
+  scraped, per their terms): the dashboard provides prefilled search links per
+  category (`GET /pro/api/search-links`), a paste-a-posting quick-add
+  (`POST /pro/api/leads/paste`, labelled `Manual-LinkedIn` etc., extractor
+  pulls recruiter email/website), the manual lead form, and CSV import.
 - SQLite (`data/postlens_pro.db`, override with `POSTLENS_DB`): dedupe on normalized
   URL (`source_key` UNIQUE) and recruiter email (`email_key` flag + ledger block).
 - Recruiter email/website extraction from descriptions with junk filtering
@@ -30,7 +57,8 @@ installs `requirements.txt`, serves on http://127.0.0.1:5050/pro/).
 - Tailored 1-page ATS CV PDF per lead (`/pro/api/cv/<id>.pdf`, reportlab,
   skills/projects ranked against the job description, deterministic, no LLM).
 - REST API: `GET/POST /pro/api/leads`, `PATCH/DELETE /pro/api/leads/<id>`,
-  `POST /pro/api/fetch`, `GET /pro/api/export.csv`, `POST /pro/api/do-not-contact`.
+  `POST /pro/api/fetch`, `GET /pro/api/stats`, `GET /pro/api/search-links`,
+  `POST /pro/api/leads/paste`, `GET /pro/api/export.csv`, `POST /pro/api/do-not-contact`.
 
 Never invent recruiter emails or job openings: leads come from the live APIs
 (with source URL) or your own manual/CSV entry.
@@ -195,3 +223,21 @@ Open **Draft** and expand **Recruiter details · JSON** to see the last request 
 Under **Draft profile**, expand **Use a team template** to paste approved wording. You can include `{recruiter_name}`, `{role}`, `{company}`, `{my_name}` and `{my_skills}`. Leave the field empty for sample wording. Edited drafts stay unchanged until you select **Restore draft**.
 
 Run `python -m pytest -q` in the virtual environment to check the API, filters, extraction and exports. The time window is a rolling number of hours relative to the demo clock. The web app has no account login, live post collection or sending endpoint.
+
+## Hugging Face Space deployment (one step once token arrives)
+Repo root is Space-ready: `Dockerfile` (Flask on port 7860, `HOST=0.0.0.0`,
+SQLite at `/tmp/postlens_pro.db`) + README frontmatter (`sdk: docker`,
+`app_port: 7860`). Create a Docker Space, push this folder, it builds and
+serves PostLens Pro at `/pro/` (demo inbox at `/`). No secrets required;
+live SMTP stays off unless `POSTLENS_SMTP_LIVE=1` + SMTP env vars are set
+as Space secrets. Note: Space storage is ephemeral — leads DB resets on
+rebuild/restart unless a persistent volume / external DB is attached.
+- C2C spec alignment (compliant parts): strict fetched-lead filters
+  (bench/hotlist phrases, domain-mismatch titles, non-USA vs US city/state
+  detection via `is_usa_job`), JD keyword hook (top-3 tech keywords) in
+  outreach drafts, analytics in `/pro/api/stats` (sent/replied/follow-ups by
+  category/source), follow-up threading (`In-Reply-To`/`References`, `Re:`
+  subject, stored `message_id`, simulate default), and env-gated IMAP
+  reply-sync (`POST /pro/api/imap/sync`, `POSTLENS_IMAP_LIVE=1` + IMAP env
+  vars; mocked tests only, never run live by default). LinkedIn
+  scraping/login automation from the spec is intentionally not implemented.
