@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostLens · Recruiter Post Filter &amp; Email Draft Generator</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+{% macro icon(name) -%}
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#{{ name }}"/></svg>
+{%- endmacro %}
+<svg aria-hidden="true" style="display:none">
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .8-5 5 .9 7L12 18l-6 3.3 1-7-5-5 7-.8z"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="m4 15 12-12 5 5L9 20l-6 1zM13 6l5 5"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></symbol>
+</svg>
+<header><div class="wrap flex">
+  <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="10" fill="#e9fa8b"/><path d="M7 11h22l-11 8zM7 15l11 8 11-8v11H7z" fill="#132f2b"/></svg>PostLens</div>
+  <span class="local">Local demo · {{total}} fictional posts</span>
+  <button id="profile-button">{{icon('user')}} Draft profile</button>
+</div></header>
+<main class="wrap">
+  <div class="intro flex"><h1>Recruiter <em>inbox</em></h1>
+    <a href="{{csv_url}}" download="recruiter-posts.csv" id="csv" class="button">{{icon('download')}} Export CSV</a>
+  </div>
+  <form class="filters" id="filters">
+    <div class="fields">
+      <label class="search">{{icon('search')}}<input type="search" id="query" aria-label="Search posts" placeholder="Search roles, skills or cities"></label>
+      <label class="time">Last <input name="hours" aria-label="Hours" type="number" value="{{ options.hours }}" min="1" max="168" required> hours</label>
+      <select name="country" aria-label="Country">
+        {% for country in countries %}<option value="{{country}}" {% if country==options.country %}selected{% endif %}>{{{'US':'United States','UK':'United Kingdom','All':'All countries'}.get(country,country)}}</option>{% endfor %}
+      </select>
+      <label class="strict"><input type="checkbox" name="c2c" {% if options.c2c_only %}checked{% endif %}> C2C openings only</label>
+    </div>
+    <div class="chips"><span>Match any</span>
+      {% for word in keywords %}<label><input type="checkbox" name="keyword" value="{{word}}" {% if word in options.keywords %}checked{% endif %}><span>{{word}}</span></label>{% endfor %}
+      <button id="clearFilters" type="button">Reset filters</button>
+    </div>
+  </form>
+  <div class="tabs flex">
+    <button aria-pressed="true" id="all">Matches <b>{{count}}</b></button>
+    <button aria-pressed="false" id="saved">{{icon('star')}} Saved <b>0</b></button>
+    <label class="sort">Sort by <select id="order"><option>Newest first</option><option>Oldest first</option><option>Company A–Z</option></select></label>
+  </div>
+  <div class="table-box">
+    <table aria-label="Recruiter posts">
+      <thead><tr><th>Role and company</th><th>Recruiter</th><th>Matched keywords</th><th>Posted</th><th><span class="sr">Actions</span></th></tr></thead>
+      {% for r in rows %}
+      <tbody data-id="{{r.id}}" {% if not r.visible %}hidden{% endif %}>
+        <tr class="summary">
+          <th scope="row"><div class="role"><span class="tile t{{r.id%5}}" aria-hidden="true">{{r.company[:1]}}</span><div>{{r.job_title}}<small>{{r.company}} · {{r.location}}</small></div></div></th>
+          <td class="contact">{{r.author_name}}<small>{{r.email}}<br>{{r.phone or 'Phone not listed'}}</small></td>
+          <td class="tags">{% for word in r.matched_keywords %}<span>{{word}}</span>{% endfor %}</td>
+          <td class="age"><time datetime="{{r.posted_at}}">{{r.age}} ago</time></td>
+          <td class="actions"><div class="flex"><button class="save" aria-pressed="false" aria-label="Save {{r.job_title}} at {{r.company}}">{{icon('star')}}</button>
+          <button class="toggle" aria-expanded="false" aria-controls="post-{{r.id}}">{{icon('pen')}} Draft</button></div></td>
+        </tr>
+        <tr id="post-{{r.id}}" hidden><td colspan="5">
+          <div class="review">
+            <section><h2>Original post</h2><p>{{r.post_text}}</p>
+              <details class="inspect"><summary>Recruiter details · JSON</summary>
+                <small></small><pre></pre>
+              </details>
+              {% if r.availability %}<strong>This recruiter is offering a candidate. Check whether they’re hiring, too.</strong>{% endif %}
+            </section>
+            <section><div class="flex"><h2>Reply to {{r.author_name.split()[0]}}</h2><button class="restore">Restore draft</button></div>
+              <textarea class="draft" aria-label="Draft for {{r.author_name}}" maxlength="3000" rows="11">{{r.draft}}</textarea>
+              <div class="flex"><small class="words"></small><button class="copy">{{icon('copy')}} <span aria-live="polite">Copy draft</span></button></div>
+            </section>
+          </div>
+        </td></tr>
+      </tbody>
+      {% endfor %}
+    </table>
+  </div>
+  <section class="empty" {% if count %}hidden{% endif %}><h2>No matching posts</h2><p></p><button>Show default results</button></section>
+  <footer>Fictional contacts. Drafts stay in this tab. Nothing gets sent.</footer>
+</main>
+<dialog id="profile" aria-labelledby="profile-title">
+  <form id="editor">
+    <h2 id="profile-title">Draft profile</h2>
+    <p>Use these details in new drafts. Your edits stay intact.</p>
+    <label>Your name<input name="your_name" value="{{name}}" required maxlength="60" pattern=".*\S.*"></label>
+    <label>Your skills<input name="your_skills" value="{{skills}}" required maxlength="160" pattern=".*\S.*"></label>
+    <details class="custom"><summary>Use a team template</summary>
+      <label>Optional subject and message<textarea name="team" rows="5" maxlength="1500" placeholder="Leave blank to use the sample replies"></textarea></label>
+      <small>Available fields {% raw %}{recruiter_name}, {role}, {company}, {my_name}, {my_skills}{% endraw %}</small>
+    </details>
+    <div class="flex"><button type="button" id="cancel">Cancel</button><button class="primary">Update drafts</button></div>
+  </form>
+</dialog>
+<script type="application/json" id="data">{{[rows,fields,name,skills]|tojson}}</script>
+<script src="/static/app.js"></script>
+</body>
+</html>

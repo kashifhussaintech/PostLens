@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:05,000
+PostLens helps you find a job
+and write a personal reply.
+
+2
+00:00:05,000 --> 00:00:10,000
+Twelve US posts match the keywords
+in the last 24 hours.
+
+3
+00:00:10,000 --> 00:00:15,000
+The C2C filter leaves four openings
+and skips candidate listings.
+
+4
+00:00:15,000 --> 00:00:20,000
+Searching for “ticketing”
+brings up Maya’s Java role in Austin.
+
+5
+00:00:20,000 --> 00:00:25,000
+Click the star, then open Saved
+to see your shortlist.
+
+6
+00:00:25,000 --> 00:00:30,000
+Add your name and skills once,
+and they’ll appear in every new draft.
+
+7
+00:00:30,000 --> 00:00:35,000
+Notice how the reply asks
+about Maya’s Spring Boot project.
+
+8
+00:00:35,000 --> 00:00:40,000
+The local API returns
+Maya’s contact details as JSON.
+
+9
+00:00:40,000 --> 00:00:45,000
+Here I’ve added a short introduction.
+Now I can copy the reply.
+
+10
+00:00:45,000 --> 00:00:50,000
+The CSV includes the saved post
+and leaves out your draft.
+
+11
+00:00:50,000 --> 00:00:55,000
+Everything runs locally,
+using 30 fictional posts. Nothing gets sent.
+
