@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Local configuration and temporary files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.log
+out/
+.browser/
+profiles/

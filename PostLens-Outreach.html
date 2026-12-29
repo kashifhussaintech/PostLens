@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PostLens · Outreach review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1422;color:#edf4fe;font:15px/1.5 system-ui,sans-serif}
+main{width:min(1240px,93%);margin:0 auto;padding:24px 0 42px}
+header,nav,.line,section{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding-bottom:17px;border-bottom:1px solid #28374a;font-size:21px;font-weight:700}
+em{color:#65dfc5;font-style:normal}small,label{color:#a7bbd2;font-size:13px;font-weight:500}
+h1{font-size:35px;letter-spacing:-1px;margin:21px 0 1px}p{margin:4px 0 17px;color:#acc0d9}
+button,input{font:inherit;color:inherit;border:1px solid #30445e;border-radius:8px;background:#142338;cursor:pointer;padding:9px 14px}
+button:hover,button:focus-visible{border-color:#6ce4d1}button.on{color:#0a2531;background:#71e1c9;font-weight:650}
+nav{justify-content:flex-start;flex-wrap:wrap}nav button{font-size:14px}
+#metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+#metrics div,article,aside{background:#101f31;border:1px solid #263a52;border-radius:13px;overflow:hidden}
+#metrics div{padding:12px 20px}strong{font-size:30px;display:block;line-height:1.2;margin-top:3px}
+section{align-items:flex-start;gap:18px}article{flex:1.65}aside{flex:1;padding:22px;overflow-wrap:anywhere}input{width:55%;cursor:text}
+.line{padding:14px 16px}.record{border:0;border-top:1px solid #263a52;border-radius:0;width:100%;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;text-align:left;background:transparent;padding:13px 17px;gap:10px}
+.record:hover,.record.active{background:#1b3249;box-shadow:inset 3px 0 #72dfca}
+.record span{overflow-wrap:anywhere}.record small{display:block}
+i{font-style:normal;justify-self:end;font-size:13px;color:#ffcb86;background:#3c302b;padding:5px 10px;border-radius:20px}
+.good{color:#70e1c5;background:#143a3b}.blue{color:#a9cbff;background:#1a3457}h2{font-size:22px;margin:12px 0 3px}hr{border:0;border-top:1px solid #30415b;margin:18px 0}pre{white-space:pre-wrap;font:15px/1.55 system-ui;color:#dce7f7}
+#flag{font:600 12px monospace;letter-spacing:1px;color:#71e1c9}
+@media(max-width:850px){section{display:block}aside{margin-top:14px}#metrics{grid-template-columns:1fr 1fr}.line{flex-wrap:wrap}input{width:100%}h1{font-size:28px}header{flex-wrap:wrap}}
+</style>
+<main><header><span>◉ &nbsp; Post<em>Lens</em></span><span style="font-size:14px"><a style="color:#75e3c9" href="/assessment">Java C2C</a> &nbsp; <a style="color:white" href="/">Post filter</a></span><small id="flag"></small></header>
+<h1>Outreach review</h1><p id="subtitle"></p><nav></nav><div id="metrics"></div>
+<section><article><div class="line"><input aria-label="Search queue" placeholder="Search name, email or status"><button id="export">Export CSV ↓</button></div><div id="list"></div></article><aside></aside></section></main>
+<script>
+const runs=[{"title": "01  \u00b7  First run", "stamp": "2026-12-18T05:24:00+00:00", "rows": [{"email": "maya@example.com", "role": "Java Developer", "location": "Austin, TX, US", "status": "Simulated", "kind": "initial", "first": "Maya", "subject": "Java Developer | Austin, TX, US | Alex Reed", "body": "Hello Maya,\n\nI\u2019m interested in the Java Developer contract in Austin, TX, US. Developed a Java ticketing service with Spring Boot.\n\nFor the ticketing APIs, would I be building new Spring Boot endpoints or improving the ones already in use?\n\nBest,\nAlex Reed\n", "url": "https://example.com/post/1?ref=Maya"}, {"email": "noah@example.com", "role": "Java Developer", "location": "Dallas, TX, US", "status": "Simulated", "kind": "initial", "first": "Noah", "subject": "Java Developer | Dallas, TX, US | Alex Reed", "body": "Hello Noah,\n\nI\u2019m interested in the Java Developer contract in Dallas, TX, US. Developed a Java ticketing service with Spring Boot.\n\nFor the ticketing APIs, would I be building new Spring Boot endpoints or improving the ones already in use?\n\nBest,\nAlex Reed\n", "url": "https://example.com/post/2?ref=Noah"}, {"email": "zoe@example.com", "role": "Java Developer", "location": "Seattle, WA, US", "status": "Simulated", "kind": "initial", "first": "Zoe", "subject": "Java Developer | Seattle, WA, US | Alex Reed", "body": "Hello Zoe,\n\nI\u2019m interested in the Java Developer contract in Seattle, WA, US. Developed a Java ticketing service with Spring Boot.\n\nFor the ticketing APIs, would I be building new Spring Boot endpoints or improving the ones already in use?\n\nBest,\nAlex Reed\n", "url": "https://example.com/post/3?ref=Zoe"}, {"email": "iris@example.com", "role": "Java Developer", "location": "Boston, MA, US", "status": "Do not contact", "kind": "initial", "first": "Iris", "subject": "", "body": "", "url": "https://example.com/post/4?ref=Iris"}, {"email": "sam@example.com", "role": "Java Developer", "location": "Denver, CO, US", "status": "Repeated post", "kind": "initial", "first": "Sam", "subject": "", "body": "", "url": "https://example.com/post/1?ref=repost"}], "note": "Java Developer  /  US C2C   \u00b7   Five fictional contacts, one opt-out and one repeated posting."}, {"title": "02  \u00b7  Repeat run", "stamp": "2026-12-18T05:24:00+00:00", "rows": [{"email": "maya@example.com", "role": "Java Developer", "location": "Austin, TX, US", "status": "Already contacted", "kind": "initial", "first": "Maya", "subject": "", "body": "", "url": "https://example.com/post/1?ref=Maya"}, {"email": "noah@example.com", "role": "Java Developer", "location": "Dallas, TX, US", "status": "Already contacted", "kind": "initial", "first": "Noah", "subject": "", "body": "", "url": "https://example.com/post/2?ref=Noah"}, {"email": "zoe@example.com", "role": "Java Developer", "location": "Seattle, WA, US", "status": "Already contacted", "kind": "initial", "first": "Zoe", "subject": "", "body": "", "url": "https://example.com/post/3?ref=Zoe"}, {"email": "iris@example.com", "role": "Java Developer", "location": "Boston, MA, US", "status": "Do not contact", "kind": "initial", "first": "Iris", "subject": "", "body": "", "url": "https://example.com/post/4?ref=Iris"}, {"email": "sam@example.com", "role": "Java Developer", "location": "Denver, CO, US", "status": "Repeated post", "kind": "initial", "first": "Sam", "subject": "", "body": "", "url": "https://example.com/post/1?ref=repost"}], "note": "Same inputs with different email capitalisation. The earlier outreach is still on record."}, {"title": "03  \u00b7  Day 7", "stamp": "2026-12-25T05:24:00+00:00", "rows": [{"email": "maya@example.com", "role": "Java Developer", "location": "Austin, TX, US", "status": "Replied", "kind": "followup", "first": "Maya", "subject": "", "body": "", "url": ""}, {"email": "noah@example.com", "role": "Java Developer", "location": "Dallas, TX, US", "status": "Simulated reminder", "kind": "followup", "first": "Noah", "subject": "Re: Java Developer | Dallas, TX, US | Alex Reed", "body": "Hi Noah,\n\nIs the Java Developer contract still open? I\u2019d appreciate an update when convenient.\n\nAlex Reed\n", "url": ""}, {"email": "zoe@example.com", "role": "Java Developer", "location": "Seattle, WA, US", "status": "Simulated reminder", "kind": "followup", "first": "Zoe", "subject": "Re: Java Developer | Seattle, WA, US | Alex Reed", "body": "Hi Zoe,\n\nIs the Java Developer contract still open? I\u2019d appreciate an update when convenient.\n\nAlex Reed\n", "url": ""}], "note": "Maya replied. Noah and Zoe qualify for a single reminder in their original threads."}, {"title": "04  \u00b7  Day 14", "stamp": "2027-01-01T05:24:00+00:00", "rows": [{"email": "maya@example.com", "role": "Java Developer", "location": "Austin, TX, US", "status": "Replied", "kind": "followup", "first": "Maya", "subject": "", "body": "", "url": ""}, {"email": "noah@example.com", "role": "Java Developer", "location": "Dallas, TX, US", "status": "Reminder already sent", "kind": "followup", "first": "Noah", "subject": "", "body": "", "url": ""}, {"email": "zoe@example.com", "role": "Java Developer", "location": "Seattle, WA, US", "status": "Reminder already sent", "kind": "followup", "first": "Zoe", "subject": "", "body": "", "url": ""}], "note": "The reply and both earlier reminders prevent any additional delivery."}],q=s=>document.querySelector(s),el=(tag,txt,cls='')=>{let e=document.createElement(tag);e.textContent=txt;e.className=cls;return e};
+const why={'Already contacted':'This sender has already contacted this mailbox. Changing the role or the capitalisation does not start a second thread.','Repeated post':'This posting URL was already used. Query strings and fragments are ignored.','Replied':'A reply was recorded on this thread. No reminder will be sent.','Do not contact':'The mailbox or its domain is on the suppression list.','Check Sent':'Delivery is uncertain. Check the original Message-ID in Gmail Sent before reconciling the local record. Automatic retry is blocked.','Reminder already sent':'The single reminder allowed for this thread has already been used.','Waiting':'The follow-up interval has not elapsed.','Daily limit':'The daily cap has been reached. Review this contact on a later run.','Protected address':'A sample or sender address cannot receive live outreach.','Skipped':'The operator skipped this message.'};
+let current,visible;
+function detail(r,b){
+ document.querySelectorAll('.record').forEach(x=>x.classList.toggle('active',x===b));
+ const panel=q('aside');panel.replaceChildren();
+ if(!r){panel.append(el('p','No matching contacts.'));return}
+ panel.append(el('em',r.status.toUpperCase()),el('h2',r.first+' · '+r.role),el('small',r.email+'  /  '+r.location),el('hr'));
+ if(why[r.status])panel.append(el('p',why[r.status]));
+ if(r.body)panel.append(el('small',r.subject),el('pre',r.body),el('em','PDF attached  ·  '+(r.kind==='initial'?'Initial email':'Threaded reminder')));
+ if(r.url)panel.append(el('p',r.url));
+}
+function list(){
+ const dest=q('#list');dest.replaceChildren();
+ visible=current.rows.filter(r=>[r.first,r.email,r.role,r.status,r.location].join(' ').toLowerCase().includes(q('input').value.toLowerCase()));
+ for(const r of visible){
+ const b=el('button','','record'),s=el('span',r.first+' · '+r.location);
+ s.append(el('small',r.email));b.append(s,el('i',r.status,r.status==='Replied'?'blue':why[r.status]?'':'good'));
+ b.onclick=()=>detail(r,b);dest.append(b);
+ }
+ detail(visible[0],dest.firstChild)
+}
+function show(k){
+ current=runs[k];q('input').value='';
+ q('#flag').textContent=runs.length>1?'SIMULATION  /  NO EMAIL SENT':current.title.toUpperCase()+'  /  SNAPSHOT';
+ q('#subtitle').textContent=current.note||('Review captured at '+current.stamp+' · Delivery controls are in the terminal.');
+ document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('on',j===k));
+ const rows=current.rows,m=q('#metrics');m.replaceChildren();
+ for(const [label,n] of [['Reviewed',rows.length],['Ready or processed',rows.filter(r=>!why[r.status]).length],['Duplicates blocked',rows.filter(r=>['Repeated post','Already contacted','Reminder already sent'].includes(r.status)).length],['Replies detected',rows.filter(r=>r.status==='Replied').length]]){
+ let box=el('div','');box.append(el('small',label),el('strong',n));m.append(box)}
+ list()
+}
+runs.forEach((v,i)=>{const b=el('button',v.title);b.onclick=()=>show(i);q('nav').append(b)});
+q('input').oninput=list;
+q('#export').onclick=()=>{
+ const fields=['first','email','role','location','kind','status'];
+ const cell=x=>'"'+String(x).replace(/^(?=\s*[=+@-])/,"'").replaceAll('"','""')+'"';
+ const csv=[fields.join(','),...visible.map(r=>fields.map(f=>cell(r[f])).join(','))].join('\r\n');
+ const a=el('a','');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='PostLens-review.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+if(runs.length)show(0)
+</script></html>
