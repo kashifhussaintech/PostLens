@@ -1,0 +1,57 @@
+{
+  "name": "Mohammad Kashif Hussain",
+  "email": "your.email@example.com",
+  "phone": "+91-XXXXXXXXXX",
+  "linkedin": "https://linkedin.com/in/your-profile",
+  "github": "https://github.com/kashifhussaintech",
+  "education": "B.Tech, CMR College of Engineering & Technology (CMRCET), Hyderabad (2027)",
+  "roles": [
+    "AI/ML Engineer",
+    "Generative AI Intern",
+    "Software Engineer",
+    "Data Science Intern",
+    "Java Developer",
+    "Backend Engineer",
+    "Data Scientist",
+    "ML Engineer"
+  ],
+  "skills": [
+    "Python",
+    "Flask",
+    "REST APIs",
+    "SQL",
+    "Machine Learning",
+    "Generative AI",
+    "LLMs",
+    "OpenAI Whisper",
+    "BERT",
+    "Prompt Design",
+    "Vertex AI",
+    "RPA",
+    "Git",
+    "Java",
+    "Spring Boot"
+  ],
+  "projects": [
+    "OmniSight: Multimodal UI self-healing and robotic process automation (RPA) agent built with Python and AI workflows.",
+    "PolyGen: Generative text-to-3D asset pipeline with automated CI setup.",
+    "SpeechAI: End-to-end Flask REST API integrating OpenAI Whisper for transcription and Google BERT for text embeddings."
+  ],
+  "certifications": [
+    "Salesforce Certified Agentforce Specialist (AI-201)"
+  ],
+  "evidence": [
+    "Built SpeechAI, a Python Flask REST API using OpenAI Whisper and Google BERT; also Java and SQL backend work with Spring Boot.",
+    "Built PolyGen, a text-to-3D generation pipeline with a FastAPI backend, React frontend and Android app.",
+    "Built OmniSight, a multimodal UI self-healing RPA agent using LLMs."
+  ],
+  "template": "Hello {first},\n\nI'm interested in the {role} role in {location}. {evidence}\n\n{question}\n\nBest,\n{name}",
+  "location": "Hyderabad, India",
+  "experience": [
+    "Data Science, ML & Generative AI Intern — Infotact Solutions (OmniSight & PolyGen pipelines)"
+  ],
+  "achievements": [
+    "Team Stellar — Capgemini Exceller AgentifAI Buildathon (Smart Procurement Agent) & CodeStorm 2026",
+    "HackWithInfy 2026 Qualifier & HackOn with Amazon 6.0 participant"
+  ]
+}
